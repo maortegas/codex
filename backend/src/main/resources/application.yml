@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: order-taker-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_taker
+    username: ${DB_USER:order_taker}
+    password: ${DB_PASSWORD:changeMe}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: 8080
+  forward-headers-strategy: framework
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+security:
+  require-ssl: true
+app:
+  security:
+    allowed-origins:
+      - https://webclient.example.com
